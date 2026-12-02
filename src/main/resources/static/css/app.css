@@ -1,4 +1,4 @@
-/* ---------- 1. Variables ---------- */
+/* 1. Variables */
 :root {
   /* Marca */
   --pine: #12332d;          /* verde oscuro: barra superior, pie y títulos */
@@ -6,7 +6,7 @@
   --accent-dark: #0b5c56;   /* hover del color de acción */
   --sun: #f2b134;           /* amarillo: solo detalles de marca (punto del logo, selección) */
 
-  /* Fondos (de más claro a más oscuro) */
+  /* Fondos  */
   --ground: #f5f7f3;        /* fondo de la página */
   --surface: #ffffff;       /* paneles y tarjetas */
   --tone: #e9efe9;          /* bloques secundarios */
@@ -22,8 +22,7 @@
   --warn: #8a5a00;          --warn-bg: #fff4d6;    --warn-ink: #5f4200;
   --info-bg: #e3eff8;       --info-ink: #164a6b;
 
-  /* Colores de apoyo para DATOS (dashboard, resumen del refugio, "cómo funciona").
-     Fondo suave + texto oscuro del mismo tono: contraste mayor a 7:1. */
+  /* Colores de apoyo para DATOS (dashboard, resumen del refugio)*/
   --mint: #d6efe0;   --mint-ink: #14532d;
   --sky: #d7e9f8;    --sky-ink: #164a6b;
   --butter: #fcebb8; --butter-ink: #5f4200;
@@ -32,14 +31,13 @@
   --aqua: #cdeeea;   --aqua-ink: #0b5c56;
   --rose: #fbd6d1;   --rose-ink: #7a1b13;
 
-  /* Fondo de animales (gatos, perros, conejos, huesos, huellas): SVG incrustado, no necesita archivos
-     ni permisos extra en Spring Security. "claro" es para fondos oscuros, el otro para fondos claros. */
+  /* Fondo de animales (gatos, perros, conejos, huesos, huellas): SVG incrustado */
   --patron-animales: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340' fill='%230f766e' fill-opacity='.11'%3E%3Cg transform='translate%2818 22%29 rotate%28-18 20.4 20.4%29 scale%281.7%29'%3E%3Ccircle cx='5.5' cy='10' r='2.2'/%3E%3Ccircle cx='9.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='14.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='10' r='2.2'/%3E%3Cpath d='M12 11c-3 0-6 3.2-6 6 0 2 1.6 3 3.2 3 1.2 0 1.9-.6 2.8-.6s1.6.6 2.8.6c1.6 0 3.2-1 3.2-3 0-2.8-3-6-6-6z'/%3E%3C/g%3E%3Cg transform='translate%28150 10%29 rotate%288 24.0 24.0%29 scale%282.0%29'%3E%3Cellipse cx='12' cy='14.5' rx='8' ry='7'/%3E%3Cpath d='M4.6 10 5.6 2.4 11 7.2z'/%3E%3Cpath d='M19.4 10 18.4 2.4 13 7.2z'/%3E%3C/g%3E%3Cg transform='translate%28262 30%29 rotate%28-8 21.6 21.6%29 scale%281.8%29'%3E%3Cellipse cx='8.4' cy='6.2' rx='2.3' ry='6'/%3E%3Cellipse cx='15.6' cy='6.2' rx='2.3' ry='6'/%3E%3Ccircle cx='12' cy='16' r='6.6'/%3E%3C/g%3E%3Cg transform='translate%2824 150%29 rotate%280 25.200000000000003 25.200000000000003%29 scale%282.1%29'%3E%3Cg transform='rotate%28-35 12 12%29'%3E%3Crect x='4' y='10' width='16' height='4' rx='2'/%3E%3Ccircle cx='4.6' cy='9.6' r='2.5'/%3E%3Ccircle cx='4.6' cy='14.4' r='2.5'/%3E%3Ccircle cx='19.4' cy='9.6' r='2.5'/%3E%3Ccircle cx='19.4' cy='14.4' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28160 140%29 rotate%28-6 25.200000000000003 25.200000000000003%29 scale%282.1%29'%3E%3Ccircle cx='12' cy='13' r='6'/%3E%3Cellipse cx='12' cy='17.5' rx='4' ry='3.3'/%3E%3Cpath d='M7 8.2C3.6 7.6 1.8 11 2.4 15.2 3 17.6 5.4 17.6 6.4 14.6z'/%3E%3Cpath d='M17 8.2c3.4-.6 5.2 2.8 4.6 7-.6 2.4-3 2.4-4 -.6z'/%3E%3C/g%3E%3Cg transform='translate%28282 168%29 rotate%2814 15.600000000000001 15.600000000000001%29 scale%281.3%29'%3E%3Cpath d='M12 21C5 16 2 12.5 2 9a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3.5-3 7-10 12z'/%3E%3C/g%3E%3Cg transform='translate%2896 262%29 rotate%2822 18.0 18.0%29 scale%281.5%29'%3E%3Ccircle cx='5.5' cy='10' r='2.2'/%3E%3Ccircle cx='9.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='14.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='10' r='2.2'/%3E%3Cpath d='M12 11c-3 0-6 3.2-6 6 0 2 1.6 3 3.2 3 1.2 0 1.9-.6 2.8-.6s1.6.6 2.8.6c1.6 0 3.2-1 3.2-3 0-2.8-3-6-6-6z'/%3E%3C/g%3E%3Cg transform='translate%28236 248%29 rotate%28-12 20.4 20.4%29 scale%281.7%29'%3E%3Cellipse cx='12' cy='14.5' rx='8' ry='7'/%3E%3Cpath d='M4.6 10 5.6 2.4 11 7.2z'/%3E%3Cpath d='M19.4 10 18.4 2.4 13 7.2z'/%3E%3C/g%3E%3Cg transform='translate%28140 88%29 rotate%28-10 10.8 10.8%29 scale%280.9%29'%3E%3Cpath d='M12 21C5 16 2 12.5 2 9a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3.5-3 7-10 12z'/%3E%3C/g%3E%3Cg transform='translate%28300 96%29 rotate%2830 13.200000000000001 13.200000000000001%29 scale%281.1%29'%3E%3Ccircle cx='5.5' cy='10' r='2.2'/%3E%3Ccircle cx='9.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='14.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='10' r='2.2'/%3E%3Cpath d='M12 11c-3 0-6 3.2-6 6 0 2 1.6 3 3.2 3 1.2 0 1.9-.6 2.8-.6s1.6.6 2.8.6c1.6 0 3.2-1 3.2-3 0-2.8-3-6-6-6z'/%3E%3C/g%3E%3C/svg%3E");
   --patron-animales-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340' fill='%23ffffff' fill-opacity='.07'%3E%3Cg transform='translate%2818 22%29 rotate%28-18 20.4 20.4%29 scale%281.7%29'%3E%3Ccircle cx='5.5' cy='10' r='2.2'/%3E%3Ccircle cx='9.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='14.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='10' r='2.2'/%3E%3Cpath d='M12 11c-3 0-6 3.2-6 6 0 2 1.6 3 3.2 3 1.2 0 1.9-.6 2.8-.6s1.6.6 2.8.6c1.6 0 3.2-1 3.2-3 0-2.8-3-6-6-6z'/%3E%3C/g%3E%3Cg transform='translate%28150 10%29 rotate%288 24.0 24.0%29 scale%282.0%29'%3E%3Cellipse cx='12' cy='14.5' rx='8' ry='7'/%3E%3Cpath d='M4.6 10 5.6 2.4 11 7.2z'/%3E%3Cpath d='M19.4 10 18.4 2.4 13 7.2z'/%3E%3C/g%3E%3Cg transform='translate%28262 30%29 rotate%28-8 21.6 21.6%29 scale%281.8%29'%3E%3Cellipse cx='8.4' cy='6.2' rx='2.3' ry='6'/%3E%3Cellipse cx='15.6' cy='6.2' rx='2.3' ry='6'/%3E%3Ccircle cx='12' cy='16' r='6.6'/%3E%3C/g%3E%3Cg transform='translate%2824 150%29 rotate%280 25.200000000000003 25.200000000000003%29 scale%282.1%29'%3E%3Cg transform='rotate%28-35 12 12%29'%3E%3Crect x='4' y='10' width='16' height='4' rx='2'/%3E%3Ccircle cx='4.6' cy='9.6' r='2.5'/%3E%3Ccircle cx='4.6' cy='14.4' r='2.5'/%3E%3Ccircle cx='19.4' cy='9.6' r='2.5'/%3E%3Ccircle cx='19.4' cy='14.4' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28160 140%29 rotate%28-6 25.200000000000003 25.200000000000003%29 scale%282.1%29'%3E%3Ccircle cx='12' cy='13' r='6'/%3E%3Cellipse cx='12' cy='17.5' rx='4' ry='3.3'/%3E%3Cpath d='M7 8.2C3.6 7.6 1.8 11 2.4 15.2 3 17.6 5.4 17.6 6.4 14.6z'/%3E%3Cpath d='M17 8.2c3.4-.6 5.2 2.8 4.6 7-.6 2.4-3 2.4-4 -.6z'/%3E%3C/g%3E%3Cg transform='translate%28282 168%29 rotate%2814 15.600000000000001 15.600000000000001%29 scale%281.3%29'%3E%3Cpath d='M12 21C5 16 2 12.5 2 9a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3.5-3 7-10 12z'/%3E%3C/g%3E%3Cg transform='translate%2896 262%29 rotate%2822 18.0 18.0%29 scale%281.5%29'%3E%3Ccircle cx='5.5' cy='10' r='2.2'/%3E%3Ccircle cx='9.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='14.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='10' r='2.2'/%3E%3Cpath d='M12 11c-3 0-6 3.2-6 6 0 2 1.6 3 3.2 3 1.2 0 1.9-.6 2.8-.6s1.6.6 2.8.6c1.6 0 3.2-1 3.2-3 0-2.8-3-6-6-6z'/%3E%3C/g%3E%3Cg transform='translate%28236 248%29 rotate%28-12 20.4 20.4%29 scale%281.7%29'%3E%3Cellipse cx='12' cy='14.5' rx='8' ry='7'/%3E%3Cpath d='M4.6 10 5.6 2.4 11 7.2z'/%3E%3Cpath d='M19.4 10 18.4 2.4 13 7.2z'/%3E%3C/g%3E%3Cg transform='translate%28140 88%29 rotate%28-10 10.8 10.8%29 scale%280.9%29'%3E%3Cpath d='M12 21C5 16 2 12.5 2 9a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3.5-3 7-10 12z'/%3E%3C/g%3E%3Cg transform='translate%28300 96%29 rotate%2830 13.200000000000001 13.200000000000001%29 scale%281.1%29'%3E%3Ccircle cx='5.5' cy='10' r='2.2'/%3E%3Ccircle cx='9.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='14.5' cy='5.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='10' r='2.2'/%3E%3Cpath d='M12 11c-3 0-6 3.2-6 6 0 2 1.6 3 3.2 3 1.2 0 1.9-.6 2.8-.6s1.6.6 2.8.6c1.6 0 3.2-1 3.2-3 0-2.8-3-6-6-6z'/%3E%3C/g%3E%3C/svg%3E");
 
   /* Bordes de formularios y tablas */
   --line: #d5ded7;
-  --field-border: #6b7b74;  /* 4.5:1 contra blanco */
+  --field-border: #6b7b74; 
 
   --radius: 12px;
   --font-title: "Bricolage Grotesque", "Figtree", "Segoe UI", system-ui, sans-serif;
@@ -47,21 +45,21 @@
 }
 
 
-/* ---------- 2. Base de la página ---------- */
+/* 2. Base de la página */
 * { box-sizing: border-box; }
 html { scroll-padding-top: 5rem; }
 body {
   margin: 0; min-height: 100svh; display: flex; flex-direction: column;
-  /* Fondo de animales en TODAS las páginas (portada, paneles, catálogo...). Es la misma variable que usa el login. */
+  /* Fondo de animales en TODAS las páginas */
   background-color: var(--ground); background-image: var(--patron-animales); background-size: 340px;
   color: var(--ink);
   font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  accent-color: var(--accent);   /* casillas y selectores del navegador con nuestro color */
+  accent-color: var(--accent);   
   caret-color: var(--accent);
 }
 main { flex: 1; width: 100%; }
-[hidden] { display: none !important; }   /* el atributo hidden siempre oculta, aunque otra regla ponga display */
+[hidden] { display: none !important; }  
 ::selection { background: var(--sun); color: var(--ink); }
 
 h1, h2, h3 {
@@ -71,8 +69,7 @@ h1, h2, h3 {
 h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; }
 h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 700; margin-top: 3rem; }
 h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-/* Títulos de bloque (tarjetas, paneles, estados vacíos): son <h2> para que el orden de encabezados sea correcto
-   (h1 -> h2 -> h3), pero se ven como títulos pequeños. */
+/* Títulos de bloque (tarjetas, paneles, estados vacíos) */
 .card h2, .panel h2, .vacio h2, .atencion h2, .todo-ok h2 { font-size: 1.15rem; letter-spacing: -0.01em; margin-top: 0; }
 p { margin: 0 0 1rem; }
 a { color: var(--accent-dark); text-underline-offset: .2em; }
@@ -80,7 +77,7 @@ a:hover { color: var(--pine); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 
-/* ---------- 3. Navegación y pie ---------- */
+/* 3. Navegación y pie */
 .nav {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem;
@@ -101,7 +98,7 @@ a:hover { color: var(--pine); }
   font-family: var(--font-title); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em;
 }
 .nav .brand:hover { background: none; }
-.nav .marca { width: 1.5rem; height: 1.5rem; fill: var(--sun); }   /* huella dibujada en layout.html */
+.nav .marca { width: 1.5rem; height: 1.5rem; fill: var(--sun); }  
 .nav .dot { color: var(--sun); }
 .nav form { margin: 0; }
 
@@ -121,7 +118,7 @@ a:hover { color: var(--pine); }
   border: 0; border-radius: 10px; background: none; font-size: .95rem; font-weight: 600; text-align: left; }
 .nav .usuario-lista a { color: var(--ink); }
 .nav .usuario-lista a:hover { background: var(--tone); color: var(--ink); }
-.nav .usuario-lista button.salir { color: var(--alert); }                                   /* rojo: acción de salida · 6.5:1 sobre blanco */
+.nav .usuario-lista button.salir { color: var(--alert); }                                  
 .nav .usuario-lista button.salir:hover { background: var(--alert-bg); color: var(--alert-ink); }
 .nav .usuario-lista :focus-visible { outline-color: var(--accent); }
 .usuario-lista svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -133,7 +130,7 @@ a:hover { color: var(--pine); }
 .pie-marca span { color: var(--sun); }
 
 
-/* ---------- 4. Contenedores y utilidades ---------- */
+/* 4. Contenedores y utilidades */
 .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 .container.medium { max-width: 720px; }
 .container.narrow { max-width: 520px; }
@@ -148,8 +145,7 @@ a:hover { color: var(--pine); }
 .volver { display: inline-block; margin-bottom: 1.25rem; font-weight: 600; }
 
 
-/* ---------- 5. Mensajes ---------- */
-/* Sin emojis ni barras de color: el fondo y el texto ya indican el tipo de mensaje. */
+/* 5. Mensajes */
 .alert { padding: .85rem 1.1rem; border-radius: var(--radius); margin-bottom: 1rem; font-weight: 500;
   background: var(--info-bg); color: var(--info-ink); }
 .alert strong { font-weight: 700; }
@@ -160,8 +156,7 @@ a:hover { color: var(--pine); }
 .panel .alert { margin-top: .75rem; }
 
 
-/* ---------- 6. Botones ---------- */
-/* Todos redondeados (decisión única). Una sola acción principal por pantalla. */
+/* 6. Botones */
 .btn {
   display: inline-block; background: var(--accent); color: #fff; border: 2px solid var(--accent);
   padding: calc(.6rem - 2px) calc(1.2rem - 2px); border-radius: 999px;
@@ -182,7 +177,7 @@ a:hover { color: var(--pine); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 
 
-/* ---------- 7. Etiquetas y estados ---------- */
+/* 7. Etiquetas y estados */
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tag { display: inline-block; font-size: .82rem; font-weight: 600; padding: .15rem .7rem; border-radius: 999px;
   background: var(--tone); color: var(--ink); }
@@ -193,7 +188,7 @@ a:hover { color: var(--pine); }
 .tag.estado-ADOPTADO, .tag.estado-COMPLETADA { background: var(--info-bg); color: var(--info-ink); }
 
 
-/* ---------- 8. Formularios ---------- */
+/* 8. Formularios */
 label { display: block; font-weight: 700; margin: 1rem 0 .3rem; }
 label.check { display: flex; align-items: center; gap: .6rem; font-weight: 400; margin: .45rem 0; }
 input[type=text], input[type=email], input[type=password], input[type=number], input[type=tel], input[type=date], input[type=search],
@@ -222,7 +217,7 @@ fieldset > label:first-of-type { margin-top: .75rem; }
 .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 .75rem; }
 
 
-/* ---------- 9. Paneles, tarjetas y fotos ---------- */
+/* 9. Paneles, tarjetas y fotos */
 .panel { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.25rem; }
 .panel label:first-child { margin-top: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
@@ -243,7 +238,7 @@ fieldset > label:first-of-type { margin-top: .75rem; }
 .vacio p { margin-left: auto; margin-right: auto; max-width: 42ch; }
 
 
-/* ---------- 10. Tablas ---------- */
+/* 10. Tablas */
 /* Sin franjas de color ni cebra: solo líneas finas y alineación. */
 .table-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--radius); margin-bottom: 1.25rem; }
 table { width: 100%; border-collapse: collapse; }
@@ -265,7 +260,7 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 
 
-/* ---------- 11. Compatibilidad (catálogo, detalle y refugio) ---------- */
+/* 11. Compatibilidad (catálogo, detalle y refugio) */
 .score { font-weight: 800; font-size: 1rem; padding: .1rem .75rem; border-radius: 999px; color: #fff; white-space: nowrap;
   font-variant-numeric: tabular-nums; }
 .score.high { background: var(--ok); }
@@ -278,21 +273,20 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .meter .low  { background: var(--alert); }
 
 
-/* ---------- 12. Inicio (portada: templates/public/inicio.html) ---------- */
+/* 12. Inicio (portada: templates/public/inicio.html) */
 /* El título ocupa todo el ancho (2 líneas); debajo van el texto y las fotos reales de las mascotas. */
 .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem 3rem; align-items: start; padding: 1.5rem 0 1rem; }
 .hero h1 { grid-column: 1 / -1; font-size: clamp(2rem, 6.2vw, 4.5rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
 .hero.solo { grid-template-columns: 1fr; }
 .hero-intro { font-size: 1.25rem; max-width: 36rem; margin-bottom: 1.75rem; }
-/* MOSAICO: crece de 1 a 6 fotos según cuántas mascotas haya. inicio.html agrega la clase n-1 ... n-6.
-   align-self: stretch hace que el mosaico tenga la misma altura que el texto de al lado (con un mínimo de 20rem). */
+/* MOSAICO */
 .hero-fotos { align-self: stretch; min-height: 20rem; display: grid; gap: .75rem;
   grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(9rem, 1fr); }
 .hero-fotos.n-1 { grid-template-columns: 1fr; }
 .hero-fotos.n-3 { grid-template-columns: 1.3fr 1fr; }
 .hero-fotos.n-5 { grid-template-columns: 1.4fr 1fr 1fr; }
 .hero-fotos.n-6 { grid-template-columns: repeat(3, 1fr); }
-.hero-fotos.n-3 figure:first-child, .hero-fotos.n-5 figure:first-child { grid-row: span 2; }   /* la primera foto ocupa dos filas */
+.hero-fotos.n-3 figure:first-child, .hero-fotos.n-5 figure:first-child { grid-row: span 2; }  
 .hero-fotos figure { margin: 0; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
 /* La imagen se posiciona absoluta para llenar su recuadro sin importar la altura que le toque. */
 .hero-fotos .foto { position: relative; aspect-ratio: auto; flex: 1; min-height: 0; }
@@ -305,7 +299,7 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .seccion-cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .seccion-cabecera p { margin: 0; }
 
-/* CARRUSEL de mascotas: fila que se desliza y se "imanta" a cada tarjeta (scroll-snap). */
+/* CARRUSEL de mascotas */
 .seccion-cabecera { align-items: flex-end; }
 .carrusel-controles { display: flex; gap: .5rem; }
 .carrusel-btn { width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; padding: 0;
@@ -313,12 +307,12 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   transition: background .15s ease, color .15s ease; }
 .carrusel-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
 .carrusel-btn:disabled { opacity: .4; cursor: not-allowed; }
-.carrusel-btn .ico-play { display: none; }                         /* el botón de pausa muestra "pausa" o "play" según su estado */
+.carrusel-btn .ico-play { display: none; }                         
 .carrusel-btn.en-pausa .ico-play { display: block; }
 .carrusel-btn.en-pausa .ico-pausa { display: none; }
 .carrusel-btn svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .carrusel-pista { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0;
-  padding: .5rem 0 .75rem; scrollbar-width: none; overscroll-behavior-x: contain; }   /* el padding vertical evita que se corte el efecto hover */
+  padding: .5rem 0 .75rem; scrollbar-width: none; overscroll-behavior-x: contain; }   
 .carrusel-pista::-webkit-scrollbar { display: none; }
 .carrusel-pista > .card { flex: 0 0 clamp(250px, 28%, 320px); scroll-snap-align: start; }
 
@@ -337,14 +331,14 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .cta-refugio p { margin: 0; max-width: 52ch; }
 
 
-/* ---------- 13. Login y registro ---------- */
-/* Fondo de animales: la variable --patron-animales se define arriba, en :root. Lo usan login y registro. */
-.login-fondo { flex: 1; display: flex; align-items: center; }   /* el fondo de animales ya viene del <body> */
+/* 13. Login y registro */
+/* Fondo de animales */
+.login-fondo { flex: 1; display: flex; align-items: center; }  
 .login-fondo > .container { margin: 0 auto; width: 100%; }
-.login-fondo ~ .pie { margin-top: 0; }   /* el fondo llega hasta el pie, sin franja en medio */
+.login-fondo ~ .pie { margin-top: 0; }   
 .container.login-page { max-width: 960px; padding-top: 2.5rem; padding-bottom: 3rem; }
 .login-card { display: grid; grid-template-columns: .9fr 1.1fr; border-radius: 20px; overflow: hidden; background: var(--surface); }
-/* Columna de bienvenida: el contenido va centrado y compacto (antes dejaba un hueco enorme arriba). */
+/* Columna de bienvenida*/
 .login-lado { background-color: var(--pine); background-image: var(--patron-animales-claro); background-size: 300px; color: #fff;
   padding: 2rem; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
 .login-lema { font-family: var(--font-title); font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; margin: 0; }
@@ -353,7 +347,7 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .login-beneficios strong { display: block; color: #fff; }
 .login-form { padding: 2.25rem; }
 .login-form h1 { font-size: 1.9rem; }
-.login-form .btn-login { margin-top: 1.75rem; }   /* separación entre la contraseña y el botón */
+.login-form .btn-login { margin-top: 1.75rem; }   
 .btn .pata { width: 1.15em; height: 1.15em; fill: currentColor; vertical-align: -.2em; margin-right: .5rem; }
 .login-form .registrate { margin: 1.25rem 0 0; }
 
@@ -368,11 +362,11 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .auth-cabecera p { margin: 0; color: var(--muted); }
 
 
-/* ---------- 14. Adoptante: perfil, catálogo y detalle ---------- */
+/* 14. Adoptante: perfil, catálogo y detalle */
 /* PERFIL: barra lateral con "tu tarjeta" a la izquierda y el formulario en tarjetas a la derecha.
    En pantallas anchas el formulario usa 2 columnas; en teléfono todo se apila. */
 .container.amplio { max-width: 1320px; }
-/* Si la página es ancha (perfil), la barra superior y el pie se alinean con ese mismo ancho. */
+
 body:has(.amplio) .nav { padding-inline: max(1.5rem, calc((100% - 1320px) / 2 + 1.25rem)); }
 body:has(.amplio) .pie-interior { max-width: 1320px; }
 .perfil-layout { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 2rem; align-items: start; }
@@ -390,7 +384,7 @@ body:has(.amplio) .pie-interior { max-width: 1320px; }
 .perfil-principal > p.muted { margin-top: 0; }
 .perfil-form { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; }
 .perfil-form fieldset.panel { margin: 0; min-width: 0; }
-/* El <legend> de un fieldset se monta sobre el borde; con float queda como un título normal dentro de la tarjeta. */
+
 .perfil-form legend { float: left; width: 100%; margin-bottom: .25rem; }
 .perfil-form legend + * { clear: both; }
 .perfil-form .cols { grid-template-columns: 1fr; gap: 0; }
@@ -399,7 +393,7 @@ body:has(.amplio) .pie-interior { max-width: 1320px; }
   .perfil-form { grid-template-columns: 1fr 1fr; }
   .perfil-form .panel-ancho, .barra-guardar { grid-column: 1 / -1; }
 }
-/* En teléfono el botón de guardar queda fijo abajo para no tener que volver al final del formulario. */
+
 @media (max-width: 700px) {
   .barra-guardar { position: sticky; bottom: 0; z-index: 5; margin: 0 -.9rem -3rem; padding: .75rem .9rem; background: var(--tone); }
   .barra-guardar .btn { width: 100%; }
@@ -413,7 +407,7 @@ ul.motivos { margin: .25rem 0 0; padding-left: 1.1rem; }
 .ficha-item strong { display: block; margin-top: .1rem; font-size: 1.1rem; color: var(--ink); }
 
 
-/* ---------- 15. Refugio y administrador ---------- */
+/* 15. Refugio y administrador */
 .bienvenida { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .bienvenida h1 { margin-bottom: .25rem; }
 .bienvenida p { margin: 0; }
@@ -441,7 +435,7 @@ h1 + .stats { margin-top: 1.25rem; }
 .lista-seg .item.vencido .tag { background: #fff; }
 .lista-seg .item p { margin: .2rem 0; }
 
-/* Postulaciones: perfil desplegable del adoptante */
+/* Postulaciones: adoptante */
 .mensaje-adoptante { margin: .75rem 0; }
 .datos { list-style: none; margin: .5rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .35rem .75rem; }
 .datos li { font-size: .95rem; }
@@ -478,7 +472,7 @@ details.detalles p:last-child { margin-bottom: 0; }
 .leyenda .pt { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 50%; }
 .panel > h2:first-child { margin-top: 0; }
 
-/* ADMIN: selector de vista (dropdown), buscador y vistas. Sin JavaScript se muestran las 3 vistas seguidas. */
+/* ADMIN: selector de vista (dropdown), buscador y vistas. */
 .admin-cabecera { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
 .admin-cabecera h1 { margin-bottom: .25rem; }
 .admin-cabecera p { margin: 0; }
@@ -507,13 +501,13 @@ details.detalles p:last-child { margin-bottom: 0; }
 .resultados { margin: 0 0 .6rem; color: var(--muted); font-size: .88rem; }
 .sin-resultados { margin: 0; padding: 1.5rem; text-align: center; color: var(--muted); }
 
-/* REFUGIO: seguimiento dentro de cada mascota (ventana emergente <dialog>) */
+/* REFUGIO: seguimiento dentro de cada mascota  */
 .btn .contador { display: inline-block; min-width: 1.4em; margin-left: .45rem; padding: 0 .4em; border-radius: 999px;
   background: var(--alert); color: #fff; font-size: .78rem; line-height: 1.5; }
 .chip-alerta { padding: .35rem .9rem; background: #fff; color: var(--rose-ink); border: 0; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s ease; }
 .chip-alerta:hover { background: var(--rose); }
 .atencion .chips { margin-top: .75rem; }
-.card .acciones .btn-seguimiento { flex: 1 1 100%; }   /* Seguimiento ocupa su fila; Editar y Eliminar van juntos debajo */
+.card .acciones .btn-seguimiento { flex: 1 1 100%; }  
 .dialogo { width: min(560px, calc(100% - 2rem)); max-height: 85vh; padding: 0; border: 0; border-radius: 20px; background: var(--surface); color: var(--ink); }
 .dialogo::backdrop { background: rgba(18, 51, 45, .6); }
 .dialogo[open] { display: flex; flex-direction: column; animation: subir .25s both; }
@@ -524,7 +518,7 @@ details.detalles p:last-child { margin-bottom: 0; }
 .dialogo .lista-seg .item { background: var(--ground); }
 .dialogo .lista-seg .item.vencido { background: var(--alert-bg); }
 
-/* ---------- 16. Error y adaptación a pantallas pequeñas ---------- */
+/* 16. Error y adaptación a pantallas pequeñas */
 .error-page { padding: 2.5rem 1.5rem; }
 .error-codigo { margin: 0 0 .5rem; font-family: var(--font-title); font-size: clamp(4rem, 14vw, 7rem); font-weight: 800; line-height: 1; color: var(--accent); }
 
@@ -544,7 +538,7 @@ details.detalles p:last-child { margin-bottom: 0; }
 @media (max-width: 860px) {
   .hero, .como ol, .cta-refugio { grid-template-columns: 1fr; }
   .cta-refugio .btn { justify-self: start; }
-  /* Menú de navegación plegable (botón de tres rayas) */
+  /* Menú de navegación plegable*/
   .nav button.nav-toggle { display: inline-flex; }
   .nav-links { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: .15rem; padding: .5rem 0 .25rem; }
   .nav.abierto .nav-links { display: flex; }

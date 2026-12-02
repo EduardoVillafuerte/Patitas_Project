@@ -45,7 +45,7 @@
     <div id="bloqueCedula">
       <label for="cedula">Cédula de identidad <span class="req">*</span></label>
       <input id="cedula" type="text" th:field="*{cedula}" th:errorclass="invalid"
-             maxlength="10" inputmode="numeric" pattern="\d{10}" placeholder="1700000000">
+             maxlength="10" inputmode="numeric" pattern="\d{10}">
       <div class="field-error" th:if="${#fields.hasErrors('cedula')}" th:errors="*{cedula}"></div>
       <p class="hint">10 dígitos válidos. Se usa para verificar antecedentes de adopción responsable.</p>
     </div>

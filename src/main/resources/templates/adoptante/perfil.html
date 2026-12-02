@@ -6,7 +6,7 @@
 <main class="container amplio">
   <div class="perfil-layout">
 
-    <!-- TARJETA LATERAL: así te ve el refugio. Se llena con lo que ya guardaste. -->
+    <!-- TARJETA LATERAL: así te ve el refugio. -->
     <aside class="perfil-lado">
       <div class="avatar" aria-hidden="true" th:text="${usuario.inicial}">A</div>
       <h1 th:text="${usuario.nombre}">Tu nombre</h1>
@@ -25,7 +25,7 @@
       </div>
     </aside>
 
-    <!-- FORMULARIO: dos tarjetas (Sobre ti / Tu hogar). En pantalla ancha van lado a lado. -->
+    <!-- FORMULARIO: dos tarjetas (Sobre ti / Tu hogar) -->
     <div class="perfil-principal">
       <div th:replace="~{fragments/layout :: mensajes}"></div>
       <p class="muted">Los campos con <span class="req">*</span> son obligatorios.</p>

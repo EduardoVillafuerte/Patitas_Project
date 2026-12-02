@@ -294,7 +294,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
   (function () {
-    if (typeof Chart === 'undefined') return; // sin internet no se dibuja, pero la página sigue funcionando
+    if (typeof Chart === 'undefined') return; 
     function leer(el) {
       return { etiquetas: el.dataset.etiquetas.split('|'), valores: el.dataset.valores.split('|').map(Number) };
     }

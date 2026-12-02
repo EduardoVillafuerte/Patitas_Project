@@ -49,7 +49,7 @@
           <span th:text="${item.mascota.esterilizado} ? 'Esterilizado' : 'No esterilizado'"></span>
         </div>
       </div>
-      <!-- Solo se muestra si la ficha médica tiene texto (evita un párrafo vacío). -->
+      <!-- Solo se muestra si la ficha médica tiene texto . -->
       <p class="small muted" th:if="${item.mascota.fichaMedica != null and !#strings.isEmpty(item.mascota.fichaMedica)}" th:text="${item.mascota.fichaMedica}"></p>
 
       <form class="panel" th:if="${!yaPostulo and !usuario.baneado and item.mascota.estado.name() == 'DISPONIBLE'}" th:action="@{/adoptante/mascotas/{id}/postular(id=${item.mascota.id})}" method="post">

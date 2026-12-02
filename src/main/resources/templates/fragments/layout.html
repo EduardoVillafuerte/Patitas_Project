@@ -3,14 +3,15 @@
 <head th:fragment="head(titulo)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12332d">
-  <!-- Tipografías: Bricolage Grotesque (títulos) y Figtree (texto). Sin internet, el navegador usa la fuente del sistema. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
+  <meta name="theme-color" content="#e9e4d4">
+  <!-- Tipografía Hum: Chillax (títulos y texto). Sin internet, el navegador usa la fuente redondeada del sistema. -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap">
   <title th:text="${titulo} + ' | Patitas'">Patitas</title>
   <link rel="stylesheet" th:href="@{/css/app.css}">
   <link rel="stylesheet" th:href="@{/css/extras.css}">
+  <!-- Estilo Hum: va al final para sobrescribir los colores, botones y superficies de las hojas anteriores. -->
+  <link rel="stylesheet" th:href="@{/css/hum.css}">
 </head>
 <body>
 
@@ -136,7 +137,7 @@
     })();
   </script>
   <script>
-    // Campanita: cada 30 segundos pregunta cuántos avisos sin leer hay y actualiza el número (sin recargar la página).
+    // Campanita: cada 30 segundos pregunta cuántos avisos sin leer hay y actualiza el número.
     (function () {
       var c = document.getElementById('campana');
       var n = document.getElementById('campanaN');
@@ -163,8 +164,7 @@
   <div class="alert err" role="alert" th:if="${error}" th:text="${error}"></div>
 </div>
 
-<!-- FOTO de la mascota. Si no tiene imagen, muestra la inicial de su nombre sobre un fondo plano.
-     El th:text con "? :" evita un error si el nombre llegara vacío (prevención de null/vacío). -->
+<!-- FOTO de la mascota. Si no tiene imagen, muestra la inicial de su nombre sobre un fondo plano. -->
 <div th:fragment="foto(m)" class="foto">
   <img th:if="${m.tieneImagen()}" th:src="@{/public/mascotas/{id}/imagen(id=${m.id})}" th:alt="'Foto de ' + ${m.nombre}" loading="lazy">
   <span th:unless="${m.tieneImagen()}" class="inicial" aria-hidden="true"
