@@ -10,5 +10,6 @@ public class MascotaMapaDto {
     private final String nombre;
     private final String especie;
     private final String raza;
-    private final Integer edadAnios;
+    /** Edad ya redactada: "2 años y 3 meses". */
+    private final String edad;
 }

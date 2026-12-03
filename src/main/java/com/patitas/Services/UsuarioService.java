@@ -109,7 +109,9 @@ public class UsuarioService implements UserDetailsService {
             u.setCedula(cedula);
             u.setEstado(EnumEstadoCuenta.ACTIVO);
         }
-        return repo.save(u);
+        Usuario guardado = repo.save(u);
+        notificaciones.bienvenida(guardado);
+        return guardado;
     }
 
     /** Guarda el perfil de estilo de vida; con él se calcula el % de compatibilidad. */

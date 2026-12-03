@@ -78,7 +78,7 @@
             <span th:replace="~{fragments/layout :: estado(${m.estado})}"></span>
           </div>
           <!-- Si la edad no está registrada se omite (antes se mostraba "null años"). -->
-          <p class="muted small" th:text="${m.especie} + (${m.edadAnios != null} ? ' · ' + ${m.edadAnios} + ' años' : '')"></p>
+          <p class="muted small" th:text="${m.especie} + ' · ' + ${m.edadTexto}"></p>
           <p th:if="${m.descripcion != null and !#strings.isEmpty(m.descripcion)}" th:text="${m.descripcion}"></p>
           <div class="chips"><span class="tag" th:each="e : ${m.etiquetas}" th:text="${e.label}"></span></div>
         </div>

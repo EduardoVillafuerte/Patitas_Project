@@ -59,7 +59,7 @@ public class PublicController {
         Map<Long, List<MascotaMapaDto>> porRefugio = mascotas.findByActivoTrueAndEstado(EnumEstadoMascota.DISPONIBLE).stream()
                 .collect(Collectors.groupingBy(m -> m.getRefugio().getId(),
                         Collectors.mapping(m -> new MascotaMapaDto(m.getId(), m.getNombre(), m.getEspecie(),
-                                m.getRaza(), m.getEdadAnios()), Collectors.toList())));
+                                m.getRaza(), m.getEdadTexto()), Collectors.toList())));
 
         return usuarios.findByRolAndEstado(EnumRol.REFUGIO, EnumEstadoCuenta.ACTIVO).stream()
                 .filter(Usuario::tieneUbicacion)

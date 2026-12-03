@@ -35,6 +35,11 @@ public class MascotaForm {
     @Max(value = 40, message = "Máximo 40 años")
     private Integer edadAnios;
 
+    @NotNull(message = "Ingresa los meses (0 si no aplica)")
+    @Min(value = 0, message = "Mínimo 0")
+    @Max(value = 11, message = "Máximo 11 meses")
+    private Integer edadMeses = 0;
+
     @Size(max = 1000, message = "Máximo 1000 caracteres")
     private String descripcion;
 
@@ -71,6 +76,7 @@ public class MascotaForm {
         f.especie = m.getEspecie();
         f.raza = m.getRaza();
         f.edadAnios = m.getEdadAnios();
+        f.edadMeses = m.getEdadMeses() == null ? 0 : m.getEdadMeses();
         f.descripcion = m.getDescripcion();
         f.nivelEnergia = m.getNivelEnergia();
         f.sociabilidad = m.getSociabilidad();

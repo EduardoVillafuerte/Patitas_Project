@@ -84,6 +84,7 @@ public class MascotaService {
         // La raza sí se puede editar (las mascotas antiguas no la tenían)
         m.setRaza(f.getRaza() == null || f.getRaza().isBlank() ? null : f.getRaza().trim());
         m.setEdadAnios(f.getEdadAnios());
+        m.setEdadMeses(f.getEdadMeses());
         m.setDescripcion(f.getDescripcion());
         m.setNivelEnergia(f.getNivelEnergia());
         m.setSociabilidad(f.getSociabilidad());

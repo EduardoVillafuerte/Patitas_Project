@@ -59,6 +59,7 @@ public class AdopcionService {
         p.setScoreAlPostular(compatibilidad.evaluar(adoptante, m).getScore());
         PostulacionAdopcion guardada = postulaciones.save(p);
         notificaciones.refugioNuevaPostulacion(guardada);
+        notificaciones.postulacionEnviada(guardada); // confirmación al adoptante, con foto y fecha
         return guardada;
     }
 

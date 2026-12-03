@@ -46,7 +46,7 @@
           <span th:classappend="${item.score ge 75 ? 'high' : (item.score ge 50 ? 'mid' : 'low')}"
                 th:style="'width:' + ${item.score} + '%'"></span>
         </div>
-        <p class="muted small" th:text="${item.mascota.especie} + (${item.mascota.raza != null and !#strings.isEmpty(item.mascota.raza)} ? ' · ' + ${item.mascota.raza} : '') + ' · ' + ${item.mascota.edadAnios} + ' años'"></p>
+        <p class="muted small" th:text="${item.mascota.especie} + (${item.mascota.raza != null and !#strings.isEmpty(item.mascota.raza)} ? ' · ' + ${item.mascota.raza} : '') + ' · ' + ${item.mascota.edadTexto}"></p>
         <p class="muted small" th:text="'Refugio: ' + ${item.mascota.refugio.nombre}"></p>
         <div class="chips"><span class="tag" th:each="e : ${item.mascota.etiquetas}" th:text="${e.label}"></span></div>
         <a class="btn" th:href="@{/adoptante/mascotas/{id}(id=${item.mascota.id})}">Conocer más</a>

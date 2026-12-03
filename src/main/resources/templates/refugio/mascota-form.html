@@ -34,6 +34,7 @@
       <input type="hidden" th:field="*{nombre}" />
       <input type="hidden" th:field="*{especie}" />
       <input type="hidden" th:field="*{edadAnios}" />
+      <input type="hidden" th:field="*{edadMeses}" />
       <input type="hidden" th:field="*{nivelEnergia}" />
       <input type="hidden" th:field="*{sociabilidad}" />
       <input type="hidden" th:field="*{presupuestoMinimo}" />
@@ -70,9 +71,19 @@
 
         <div class="row-campos">
           <div class="col">
-            <label for="edadAnios">Edad (años) <span class="req">*</span></label>
-            <input id="edadAnios" type="number" th:field="*{edadAnios}" th:errorclass="invalid" required min="0" max="40">
+            <label for="edadAnios">Edad <span class="req">*</span></label>
+            <!-- Dos campos: años y meses (0 a 11). Un cachorro de 4 meses es 0 años y 4 meses. -->
+            <div class="row-campos">
+              <div class="col">
+                <input id="edadAnios" type="number" th:field="*{edadAnios}" th:errorclass="invalid" required min="0" max="40" aria-label="Años" placeholder="Años">
+              </div>
+              <div class="col">
+                <input id="edadMeses" type="number" th:field="*{edadMeses}" th:errorclass="invalid" required min="0" max="11" aria-label="Meses" placeholder="Meses">
+              </div>
+            </div>
+            <p class="hint">Años y meses. Ej: un cachorro de 4 meses es 0 años y 4 meses.</p>
             <div class="field-error" th:if="${#fields.hasErrors('edadAnios')}" th:errors="*{edadAnios}"></div>
+            <div class="field-error" th:if="${#fields.hasErrors('edadMeses')}" th:errors="*{edadMeses}"></div>
           </div>
           <div class="col">
             <label for="presupuestoMinimo">Presupuesto mensual (USD) <span class="req">*</span></label>

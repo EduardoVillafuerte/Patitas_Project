@@ -1,6 +1,8 @@
 package com.patitas.Services;
 
+import com.patitas.Models.Enums.EnumRol;
 import com.patitas.Models.Feria;
+import com.patitas.Models.Mascota;
 import com.patitas.Models.Notificacion;
 import com.patitas.Models.PostulacionAdopcion;
 import com.patitas.Models.Seguimiento;
@@ -19,7 +21,10 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 /**
  * Cada cambio importante avisa al usuario por DOS vías:
@@ -32,6 +37,8 @@ import java.util.List;
 public class NotificacionService {
 
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FECHA_HORA =
+            DateTimeFormatter.ofPattern("d 'de' MMMM 'de' yyyy, HH:mm", Locale.forLanguageTag("es"));
 
     private final TemplateEngine plantillas;
     private final CorreoSender sender;
@@ -79,6 +86,49 @@ public class NotificacionService {
                 "La adopción de " + p.getMascota().getNombre() + " quedó registrada. Ya puedes descargar el contrato en PDF "
                         + "y recuerda subir la evidencia de seguimiento a los 30, 90 y 180 días.",
                 "/adoptante/postulaciones", "Ver contrato y seguimiento");
+    }
+
+    // ================= Registro y postulación (correo + campanita) =================
+
+    /** Bienvenida al crear la cuenta. El texto cambia según sea adoptante o refugio. */
+    public void bienvenida(Usuario u) {
+        boolean refugio = u.getRol() == EnumRol.REFUGIO;
+        String primerNombre = u.getNombre() == null ? "" : u.getNombre().trim().split("\\s+")[0];
+        enviar(u, "¡Te damos la bienvenida a Patitas" + (primerNombre.isEmpty() ? "" : ", " + primerNombre) + "!",
+                "¡Bienvenido a Patitas!",
+                refugio
+                        ? "Tu cuenta de refugio quedó registrada y está pendiente de aprobación. Un administrador la revisará "
+                          + "y te avisaremos por aquí y por correo cuando esté activa."
+                        : "Tu cuenta quedó creada. Completa tu perfil de estilo de vida para ver qué mascotas son más compatibles "
+                          + "contigo y postular para adoptar.",
+                refugio ? "/login" : "/adoptante/perfil",
+                refugio ? "Iniciar sesión" : "Completar mi perfil");
+    }
+
+    /** Confirmación para quien postula: lleva la foto de la mascota y la fecha en que hizo la propuesta. */
+    public void postulacionEnviada(PostulacionAdopcion p) {
+        Mascota m = p.getMascota();
+        Map<String, String> detalles = new LinkedHashMap<>();
+        detalles.put("Mascota", m.getNombre() + " · " + m.getEspecie());
+        detalles.put("Edad", m.getEdadTexto());
+        detalles.put("Refugio", m.getRefugio().getNombre());
+        detalles.put("Fecha de tu postulación", p.getFecha().format(FECHA_HORA));
+        detalles.put("Compatibilidad", p.getScoreAlPostular() + "%");
+        enviar(p.getAdoptante(), "Recibimos tu postulación para " + m.getNombre(),
+                "¡Tu postulación fue enviada!",
+                "Registramos tu solicitud para adoptar a " + m.getNombre() + ". El refugio la revisará y te avisaremos "
+                        + "por aquí y por correo cuando tome una decisión.",
+                "/adoptante/postulaciones", "Ver mis postulaciones", urlImagen(m), detalles);
+    }
+
+    /**
+     * La foto va como enlace a /public/mascotas/{id}/imagen (ruta pública). Solo se incluye si app.url es una
+     * dirección de internet: con localhost, el programa de correo del usuario no podría descargarla.
+     */
+    private String urlImagen(Mascota m) {
+        if (!m.tieneImagen()) return null;
+        boolean local = urlBase.contains("localhost") || urlBase.contains("127.0.0.1");
+        return local ? null : urlBase + "/public/mascotas/" + m.getId() + "/imagen";
     }
 
     // ================= Seguimiento =================
@@ -188,6 +238,12 @@ public class NotificacionService {
 
     /** Campanita + correo. */
     private void enviar(Usuario destino, String asunto, String titulo, String mensaje, String ruta, String textoBoton) {
+        enviar(destino, asunto, titulo, mensaje, ruta, textoBoton, null, null);
+    }
+
+    /** Igual que el anterior, pero el correo puede llevar la foto de una mascota y una lista de datos. */
+    private void enviar(Usuario destino, String asunto, String titulo, String mensaje, String ruta, String textoBoton,
+                        String imagenUrl, Map<String, String> detalles) {
         guardarAviso(destino, asunto, mensaje, ruta);
 
         // Todo se calcula aquí, en el hilo de la petición, antes de que la entidad deje de estar disponible.
@@ -199,6 +255,8 @@ public class NotificacionService {
         ctx.setVariable("mensaje", mensaje);
         ctx.setVariable("url", urlBase + ruta);
         ctx.setVariable("textoBoton", textoBoton);
+        ctx.setVariable("imagenUrl", imagenUrl);
+        ctx.setVariable("detalles", detalles);
         final String html = plantillas.process("email/notificacion", ctx);
 
         Runnable envio = () -> sender.enviarHtml(para, nombre, asunto, html);

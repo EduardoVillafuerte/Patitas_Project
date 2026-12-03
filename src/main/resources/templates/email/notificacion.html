@@ -6,10 +6,21 @@
     <tr><td align="center">
       <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;">
         <tr><td style="background:#12332d;padding:18px 24px;color:#ffffff;font-size:20px;font-weight:bold;">Patitas<span style="color:#f2b84b;">.</span></td></tr>
+        <!-- Foto de la mascota (solo si el correo la trae) -->
+        <tr th:if="${imagenUrl != null}"><td style="padding:0;">
+          <img th:src="${imagenUrl}" alt="Foto de la mascota" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0;">
+        </td></tr>
         <tr><td style="padding:28px 24px 8px 24px;">
           <p style="margin:0 0 6px 0;font-size:14px;color:#5b6b67;">Hola, <span th:text="${nombre}">usuario</span></p>
           <h1 style="margin:0 0 14px 0;font-size:22px;line-height:1.3;" th:text="${titulo}">Título</h1>
           <p style="margin:0 0 22px 0;font-size:15px;line-height:1.6;" th:text="${mensaje}">Mensaje</p>
+          <!-- Datos de la acción (solo si el correo los trae) -->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px 0;border-top:1px solid #e3ebe9;" th:if="${detalles != null and !detalles.isEmpty()}">
+            <tr th:each="d : ${detalles}">
+              <td style="padding:8px 0;border-bottom:1px solid #e3ebe9;font-size:13px;color:#5b6b67;width:42%;" th:text="${d.key}">Dato</td>
+              <td style="padding:8px 0;border-bottom:1px solid #e3ebe9;font-size:14px;font-weight:bold;" th:text="${d.value}">Valor</td>
+            </tr>
+          </table>
           <p style="margin:0 0 26px 0;" th:if="${url != null}">
             <a th:href="${url}" th:text="${textoBoton}" style="background:#2f9e8f;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:bold;display:inline-block;">Abrir Patitas</a>
           </p>

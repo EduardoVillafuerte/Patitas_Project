@@ -21,7 +21,7 @@
         <span th:classappend="${item.score ge 75 ? 'high' : (item.score ge 50 ? 'mid' : 'low')}"
               th:style="'width:' + ${item.score} + '%'"></span>
       </div>
-      <p class="muted" th:text="${item.mascota.especie} + (${item.mascota.raza != null and !#strings.isEmpty(item.mascota.raza)} ? ' · ' + ${item.mascota.raza} : '') + ' · ' + ${item.mascota.edadAnios} + ' años'"></p>
+      <p class="muted" th:text="${item.mascota.especie} + (${item.mascota.raza != null and !#strings.isEmpty(item.mascota.raza)} ? ' · ' + ${item.mascota.raza} : '') + ' · ' + ${item.mascota.edadTexto}"></p>
 
       <!-- ¿De qué refugio es? + enlace al mapa para ir en persona -->
       <div class="x-refugio">

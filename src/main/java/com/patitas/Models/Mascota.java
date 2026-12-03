@@ -31,6 +31,10 @@ public class Mascota {
 
     private Integer edadAnios;
 
+    /** Meses que se suman a los años (0 a 11). Las mascotas anteriores no lo tienen: se toma como 0. */
+    @Column(name = "edad_meses")
+    private Integer edadMeses;
+
     @Column(length = 1000)
     private String descripcion;
 
@@ -73,6 +77,17 @@ public class Mascota {
     @ManyToOne(optional = false)
     @JoinColumn(name = "refugio_id")
     private Usuario refugio;
+
+    /** Edad lista para mostrar: "2 años y 3 meses", "1 año", "5 meses". */
+    public String getEdadTexto() {
+        if (edadAnios == null && edadMeses == null) return "Edad no registrada";
+        int a = edadAnios == null ? 0 : edadAnios;
+        int m = edadMeses == null ? 0 : edadMeses;
+        if (a == 0 && m == 0) return "Menos de 1 mes";
+        String anios = a == 0 ? "" : a + (a == 1 ? " año" : " años");
+        String meses = m == 0 ? "" : m + (m == 1 ? " mes" : " meses");
+        return (anios.isEmpty() || meses.isEmpty()) ? anios + meses : anios + " y " + meses;
+    }
 
     public boolean tieneImagen() {
         return imagen != null && imagen.length > 0;

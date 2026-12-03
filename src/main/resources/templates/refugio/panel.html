@@ -106,7 +106,7 @@
             <h3 th:text="${m.nombre}">Nombre</h3>
             <span th:replace="~{fragments/layout :: estado(${m.estado})}"></span>
           </div>
-          <p class="muted small" th:text="${m.especie} + ' · ' + ${m.edadAnios} + ' años'"></p>
+          <p class="muted small" th:text="${m.especie} + ' · ' + ${m.edadTexto}"></p>
           <div class="chips">
             <span class="tag" th:text="${m.vacunado} ? 'Vacunado' : 'Sin vacunas'"></span>
             <span class="tag" th:text="${m.esterilizado} ? 'Esterilizado' : 'Sin esterilizar'"></span>

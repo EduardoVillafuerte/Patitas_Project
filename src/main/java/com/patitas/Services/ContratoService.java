@@ -126,7 +126,7 @@ public class ContratoService {
             ficha.setWidthPercentage(100);
             ficha.addCell(fichaItem("Nombre", nz(m.getNombre())));
             ficha.addCell(fichaItem("Especie", nz(String.valueOf(m.getEspecie()))));
-            ficha.addCell(fichaItem("Edad", m.getEdadAnios() == null ? "No registrada" : m.getEdadAnios() + " año(s)"));
+            ficha.addCell(fichaItem("Edad", m.getEdadTexto()));
             ficha.addCell(fichaItem("Vacunada", m.isVacunado() ? "Sí" : "No"));
             ficha.addCell(fichaItem("Esterilizada", m.isEsterilizado() ? "Sí" : "No"));
             doc.add(ficha);
