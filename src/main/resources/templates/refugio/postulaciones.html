@@ -54,34 +54,40 @@
       </p>
     </details>
 
-    <div class="acciones" th:if="${p.estado.name() == 'PENDIENTE'}">
-      <form class="inline" th:action="@{/refugio/postulaciones/{id}/aprobar(id=${p.id})}" method="post">
-        <button class="btn sm" type="submit">Aprobar</button>
-      </form>
-    </div>
-    <div class="acciones" th:if="${p.estado.name() == 'APROBADA'}">
-      <form class="inline" th:action="@{/refugio/postulaciones/{id}/completar(id=${p.id})}" method="post"
-            onsubmit="return confirm('¿Confirmas que la mascota ya fue entregada? Se creará el seguimiento a 30, 90 y 180 días.');">
-        <button class="btn sm" type="submit">Completar adopción</button>
-      </form>
-    </div>
-    <div class="acciones" th:if="${p.estado.name() == 'COMPLETADA'}">
-      <a class="btn sm" th:href="@{/refugio/postulaciones/{id}/contrato(id=${p.id})}" target="_blank" rel="noopener">Descargar contrato (PDF)</a>
-    </div>
-    <div class="acciones">
-      <a class="btn sm line" th:href="@{/chat/postulaciones/{id}(id=${p.id})}"
-         th:text="${p.estado.name() == 'RECHAZADA'} ? 'Ver chat' : 'Chat con el adoptante'">Chat</a>
-    </div>
-    <!-- Pide confirmación antes de rechazar (QA: evita rechazos por un clic accidental). -->
-    <form class="form-rechazo" th:if="${p.estado.name() == 'PENDIENTE' or p.estado.name() == 'APROBADA'}"
-          th:action="@{/refugio/postulaciones/{id}/rechazar(id=${p.id})}" method="post"
-          onsubmit="return confirm('¿Rechazar esta postulación?');">
-      <label class="muted small" th:for="'motivo' + ${p.id}">Motivo del rechazo (opcional)</label>
-      <div class="fila-rechazo">
-        <input type="text" name="motivo" maxlength="200" th:id="'motivo' + ${p.id}" placeholder="Ej: la mascota necesita un hogar con patio">
-        <button class="btn sm danger" type="submit">Rechazar</button>
+    <!-- Fila de acciones: los botones van lado a lado con espacio entre ellos (ver .fila-acciones en patitas.css). -->
+    <div class="fila-acciones">
+      <div class="acciones" th:if="${p.estado.name() == 'PENDIENTE'}">
+        <form class="inline" th:action="@{/refugio/postulaciones/{id}/aprobar(id=${p.id})}" method="post">
+          <button class="btn sm" type="submit">Aprobar</button>
+        </form>
       </div>
-    </form>
+      <div class="acciones" th:if="${p.estado.name() == 'APROBADA'}">
+        <form class="inline" th:action="@{/refugio/postulaciones/{id}/completar(id=${p.id})}" method="post"
+              onsubmit="return confirm('¿Confirmas que la mascota ya fue entregada? Se creará el seguimiento a 30, 90 y 180 días.');">
+          <button class="btn sm" type="submit">Completar adopción</button>
+        </form>
+      </div>
+      <div class="acciones" th:if="${p.estado.name() == 'COMPLETADA'}">
+        <a class="btn sm" th:href="@{/refugio/postulaciones/{id}/contrato(id=${p.id})}" target="_blank" rel="noopener">Descargar contrato (PDF)</a>
+      </div>
+      <div class="acciones">
+        <a class="btn sm line" th:href="@{/chat/postulaciones/{id}(id=${p.id})}"
+           th:text="${p.estado.name() == 'RECHAZADA'} ? 'Ver chat' : 'Chat con el adoptante'">Chat</a>
+      </div>
+    </div>
+    <!-- Rechazar: el campo del motivo está oculto y se muestra al pulsar el botón (<details> nativo, sin JavaScript).
+         Al enviar, se sigue pidiendo confirmación (QA: evita rechazos por un clic accidental). -->
+    <details class="rechazo" th:if="${p.estado.name() == 'PENDIENTE' or p.estado.name() == 'APROBADA'}">
+      <summary class="btn sm danger">Rechazar</summary>
+      <form class="form-rechazo" th:action="@{/refugio/postulaciones/{id}/rechazar(id=${p.id})}" method="post"
+            onsubmit="return confirm('¿Rechazar esta postulación?');">
+        <label class="muted small" th:for="'motivo' + ${p.id}">Motivo del rechazo (opcional)</label>
+        <div class="fila-rechazo">
+          <input type="text" name="motivo" maxlength="200" th:id="'motivo' + ${p.id}" placeholder="Ej: la mascota necesita un hogar con patio">
+          <button class="btn sm danger" type="submit">Confirmar rechazo</button>
+        </div>
+      </form>
+    </details>
   </div>
 </main>
 <footer th:replace="~{fragments/layout :: pie}"></footer>
