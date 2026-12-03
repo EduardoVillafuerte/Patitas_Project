@@ -9,6 +9,9 @@
   --color-rule: oklch(87% 0.016 95);
   --color-accent: oklch(87% 0.175 96); --color-accent-deep: oklch(72% 0.16 92); --color-accent-ink: oklch(20% 0.014 255);
   --color-accent-2: oklch(50% 0.17 250); --color-accent-3: oklch(70% 0.2 22);
+  /* Verde de Patitas para header y footer: mismo tono (152) que la menta de la paleta */
+  --color-green-soft: oklch(89% 0.075 152); --color-green-hover: oklch(83% 0.09 152); --color-green-deep: oklch(32% 0.07 155);
+  --color-forest: oklch(38% 0.09 155); /* verde oscuro compartido por header y footer */
   --color-mint: oklch(82% 0.15 152); --color-mint-deep: oklch(48% 0.12 155); --color-focus: oklch(50% 0.17 250);
   --color-card: oklch(98.8% 0.007 95); --color-edge: oklch(83% 0.04 88); --color-fringe: oklch(99.2% 0.006 95);
   --color-sugar: oklch(89% 0.035 236); --color-sugar-deep: oklch(80% 0.08 236);
@@ -81,27 +84,28 @@ a:hover { color: var(--pine); }
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem;
   padding: .75rem max(1.5rem, calc((100% - 1120px) / 2 + 1.25rem)); margin-bottom: 16px;
-  background: var(--grain), var(--fibre), var(--color-paper-2); color: var(--color-ink);
+  background: var(--grain), var(--fibre), var(--color-forest); color: var(--color-paper);
 }
 .nav::after {
   content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 15px; pointer-events: none;
-  background: var(--grain), var(--fibre), var(--color-paper-2); clip-path: var(--torn);
+  background: var(--grain), var(--fibre), var(--color-forest); clip-path: var(--torn);
 }
 .nav a, .nav button {
-  color: var(--color-ink); text-decoration: none; font: inherit; font-size: .95rem; font-weight: 600;
+  color: var(--color-paper); text-decoration: none; font: inherit; font-size: .95rem; font-weight: 600;
   background: none; border: 0; cursor: pointer; padding: .4rem .8rem; border-radius: 999px;
   transition: background-color var(--dur-micro) var(--ease-snap), translate var(--dur-micro) var(--ease-snap);
 }
-.nav a:hover, .nav button:hover { background: var(--color-paper-3); color: var(--color-ink); }
+.nav a:hover, .nav button:hover { background: var(--color-green-deep); color: var(--color-paper); }
 .nav a:active, .nav button:active { translate: 0 1px; }
-.nav :focus-visible { outline-color: var(--color-focus); }
+.nav :focus-visible { outline-color: var(--color-accent); }
 .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; }
-.nav button.nav-toggle { display: none; margin-left: auto; padding: .45rem; line-height: 0; border: 2px solid var(--color-ink); border-radius: 12px; }
+.nav button.nav-toggle { display: none; margin-left: auto; padding: .45rem; line-height: 0; border: 2px solid var(--color-paper); border-radius: 12px; }
 .nav-toggle svg { width: 1.5rem; height: 1.5rem; }
 .nav .brand { display: inline-flex; align-items: center; gap: .5rem; margin-right: auto; padding-left: 0; font-size: 1.5rem; font-weight: 600; }
-.nav .brand:hover { background: none; }
-.nav .marca { width: 1.5rem; height: 1.5rem; fill: var(--color-ink); }
-.nav .dot { color: var(--color-accent-deep); }
+.nav .brand { color: var(--color-paper); }
+.nav .brand:hover { background: none; color: var(--color-paper); }
+.nav .marca { width: 1.5rem; height: 1.5rem; fill: var(--color-accent); }
+.nav .dot { color: var(--color-accent); }
 .nav form { margin: 0; }
 
 .usuario-menu { position: relative; margin-left: .25rem; }
@@ -130,14 +134,14 @@ a:hover { color: var(--pine); }
 .nav .usuario-lista :focus-visible { outline-color: var(--accent); }
 .usuario-lista svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.pie { position: relative; margin-top: 5rem; padding: 2.5rem 0; background: var(--color-ink); color: var(--color-paper-2); }
+.pie { position: relative; margin-top: 5rem; padding: 1.5rem 0; background: var(--grain), var(--fibre), var(--color-forest); color: var(--color-paper); }
 .pie::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: 18px; background: var(--color-ink);
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); height: 18px; background: var(--grain), var(--fibre), var(--color-forest);
   clip-path: polygon(0 100%, 100% 100%, 100% 55%, 95% 25%, 90% 60%, 84% 20%, 78% 55%, 72% 30%, 66% 62%, 60% 22%, 54% 58%, 48% 28%, 42% 64%, 36% 24%, 30% 56%, 24% 30%, 18% 62%, 12% 26%, 6% 58%, 0 34%);
 }
 .pie-interior { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
 .pie p { margin: 0; }
-.pie-marca { font-size: 2rem; color: var(--color-paper); }
+.pie-marca { font-size: 1.7rem; color: var(--color-accent); }
 .pie-marca span { color: var(--color-accent); }
 
 /* 4. Contenedores y utilidades */
@@ -585,7 +589,7 @@ details.rechazo .form-rechazo { margin-top: 1rem; }
   .hero, .como ol, .cta-refugio { grid-template-columns: 1fr; }
   .cta-refugio .btn { justify-self: start; }
   .nav button.nav-toggle { display: inline-flex; }
-  .nav-links { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: .15rem; padding: .5rem 0 .25rem; background: var(--color-paper-2); }
+  .nav-links { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: .15rem; padding: .5rem 0 .25rem; background: var(--color-forest); }
   .nav.abierto .nav-links { display: flex; }
   .nav-links a, .nav-links button { padding: .7rem .9rem; border-radius: 12px; text-align: left; }
   .usuario-menu { margin: .25rem 0 0; }

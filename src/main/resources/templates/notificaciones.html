@@ -7,6 +7,8 @@
   <h1>Notificaciones</h1>
   <div th:replace="~{fragments/layout :: mensajes}"></div>
 
+  <!-- #notifLista: el script del final reemplaza solo este bloque cada 5 segundos. -->
+  <div id="notifLista">
   <div class="vacio" th:if="${#lists.isEmpty(lista)}">
     <h2>No tienes notificaciones</h2>
     <p class="muted">Aquí aparecerán los avisos sobre tus postulaciones, seguimientos, mensajes y ferias.</p>
@@ -32,7 +34,28 @@
       </li>
     </ul>
   </th:block>
+  </div>
 </main>
+<script>
+  // Actualiza la lista cada 5 segundos: pide la página otra vez y cambia solo el bloque #notifLista.
+  // No actualiza si la pestaña está oculta, ni si el usuario tiene el foco dentro de la lista (así no pierde el lugar).
+  (function () {
+    var caja = document.getElementById('notifLista');
+    if (!caja || !window.fetch || !window.DOMParser) return;
+    function refrescar() {
+      if (document.hidden || caja.contains(document.activeElement)) return;
+      fetch(location.href, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (html) {
+          if (!html) return;
+          var nueva = new DOMParser().parseFromString(html, 'text/html').getElementById('notifLista');
+          if (nueva && nueva.innerHTML !== caja.innerHTML) caja.innerHTML = nueva.innerHTML;
+        })
+        .catch(function () { });
+    }
+    setInterval(refrescar, 5000);
+  })();
+</script>
 <footer th:replace="~{fragments/layout :: pie}"></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head th:fragment="head(titulo)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e4d4">
+  <meta name="theme-color" content="#2f7a4a">
   <!-- Tipografía Hum: Chillax (títulos y texto). Sin internet, el navegador usa la fuente redondeada del sistema. -->
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap">
@@ -134,7 +134,7 @@
     })();
   </script>
   <script>
-    // Campanita: cada 30 segundos pregunta cuántos avisos sin leer hay y actualiza el número.
+    // Campanita: cada 5 segundos pregunta cuántos avisos sin leer hay y actualiza el número.
     (function () {
       var c = document.getElementById('campana');
       var n = document.getElementById('campanaN');
@@ -150,7 +150,7 @@
           })
           .catch(function () { });
       }
-      setInterval(function () { if (!document.hidden) pedir(); }, 30000);
+      setInterval(function () { if (!document.hidden) pedir(); }, 5000);
     })();
   </script>
 </nav>

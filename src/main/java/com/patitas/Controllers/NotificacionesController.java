@@ -31,7 +31,7 @@ public class NotificacionesController {
         return "notificaciones";
     }
 
-    /** Número de avisos sin leer: lo consulta cada 30 segundos el JavaScript de la campanita. */
+    /** Número de avisos sin leer: lo consulta cada 5 segundos el JavaScript de la campanita. */
     @GetMapping("/contador")
     @ResponseBody
     public long contador(Authentication auth) {
